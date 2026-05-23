@@ -1,0 +1,45 @@
+QA-001: Validate all production orders have a valid customer
+
+QA-002: Validate all order lines have a valid production order
+
+QA-003: Validate all order lines have a valid product
+
+QA-004: Detect duplicated products inside the same production order
+
+QA-005: Validate there are no negative stock values
+
+QA-006: Validate production order OF-2026-001 was confirmed
+order_code   status   
+-----------  ---------
+OF-2026-001  Confirmed
+
+QA-007: Validate production order OF-2026-002 was cancelled
+order_code   status   
+-----------  ---------
+OF-2026-002  Cancelled
+
+QA-008: Validate production order OF-2026-003 was created
+order_code   status   customer_id
+-----------  -------  -----------
+OF-2026-003  Pending  1          
+
+QA-009: Validate order OF-2026-003 has expected order lines
+order_code   product_code    quantity
+-----------  --------------  --------
+OF-2026-003  CNC-AXIS-001    15      
+OF-2026-003  CTRL-PANEL-022  1       
+
+QA-010: Validate stock after production order assignment
+product_code    stock
+--------------  -----
+CNC-AXIS-001    85   
+CTRL-PANEL-022  24   
+
+QA-011: Validate discontinued products are not used in active orders
+
+QA-012: Summary of production orders by status
+status     total_orders
+---------  ------------
+Cancelled  1           
+Confirmed  1           
+Pending    1           
